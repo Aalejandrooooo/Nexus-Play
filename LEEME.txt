@@ -1,0 +1,9 @@
+NEXUS PLAY - ARCHIVOS ACTUALIZADOS
+
+Copia el contenido de esta carpeta en tu proyecto, conservando esta estructura:
+- index.html
+- css/styles.css y css/responsive.css
+- js/app.js, auth.js, cart.js, email.js y products.js
+- assets/hacker-educativo.png
+
+Cambio realizado: tras confirmar el formulario de pago de demostración, se abre la ventana #phishingAlert. Los datos de tarjeta siguen siendo ficticios, de solo lectura y no se envían ni almacenan. No hay cobro real.

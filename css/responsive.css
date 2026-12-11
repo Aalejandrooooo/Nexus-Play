@@ -1,0 +1,336 @@
+
+/* =========================================
+   RESPONSIVE GENERAL
+========================================= */
+
+@media (max-width: 1100px) {
+  .games-grid,
+  .featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 35px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 800px) {
+  /* Header */
+
+  .header-main {
+    padding: 12px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-spacer {
+    flex: 1;
+  }
+
+  .header-education-tag {
+    order: 5;
+  }
+
+  .header-navigation {
+    padding: 0 5%;
+  }
+
+  .header-navigation .main-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .site-header .header-actions {
+    gap: 7px;
+  }
+
+  /* Hero */
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+  }
+
+  .hero-art {
+    min-height: 260px;
+  }
+
+  .hero-art-inner {
+    width: 260px;
+    min-height: 260px;
+  }
+
+  .hero-art-inner strong {
+    font-size: 39px;
+  }
+
+  /* Catálogo */
+
+  .games-grid,
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education-strip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Footer */
+
+  .site-footer {
+    padding: 35px 5% 22px;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-legal {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 550px) {
+  /* Header */
+
+  .header-main {
+    gap: 9px;
+    padding: 12px 4%;
+  }
+
+  .site-header .header-brand {
+    gap: 8px;
+  }
+
+  .nexus-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  .site-header .brand-name {
+    font-size: 12px;
+    letter-spacing: .7px;
+  }
+
+  .header-divider,
+  .header-store-label {
+    display: none;
+  }
+
+  .header-education-tag {
+    order: 6;
+    width: 100%;
+    text-align: center;
+    font-size: 8px;
+  }
+
+  .header-language {
+    display: none;
+  }
+
+  .site-header .header-actions {
+    margin-left: auto;
+    gap: 5px;
+  }
+
+  .site-header .header-button {
+    min-height: 34px;
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .header-navigation {
+    min-height: 43px;
+    padding: 0 4%;
+  }
+
+  .header-navigation .main-nav {
+    height: 43px;
+    gap: 20px;
+    font-size: 10px;
+  }
+
+  /* Elementos generales */
+
+  .simulation-banner {
+    font-size: 8px;
+  }
+
+  .hero {
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-copy p {
+    font-size: 13px;
+  }
+
+  .featured-section,
+  .catalog-section {
+    padding: 45px 5%;
+  }
+
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-tools {
+    flex-direction: column;
+  }
+
+  .catalog-tools select {
+    min-height: 43px;
+  }
+
+  .games-grid,
+  .featured-grid {
+    gap: 11px;
+  }
+
+  .game-image {
+    height: 130px;
+  }
+
+  .game-details {
+    padding: 11px;
+  }
+
+  .game-details h3 {
+    font-size: 13px;
+  }
+
+  .game-details p {
+    min-height: 48px;
+    font-size: 10px;
+  }
+
+  .game-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .promotion-section {
+    margin: 0 5% 15px;
+    padding: 25px;
+  }
+
+  .promotion-art {
+    font-size: 29px;
+  }
+
+  .promotion-copy h2 {
+    font-size: 26px;
+  }
+
+  .education-strip {
+    margin: 0 5% 45px;
+    padding: 22px;
+  }
+
+  .education-strip h2 {
+    font-size: 19px;
+  }
+
+  .modal-panel {
+    padding: 28px 21px;
+  }
+
+  /* Footer */
+
+  .footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 15px;
+  }
+
+  .footer-column h3 {
+    font-size: 11px;
+  }
+
+  .footer-column a,
+  .footer-column .footer-link {
+    font-size: 10px;
+  }
+
+  .footer-disclaimer {
+    font-size: 10px;
+  }
+
+  .footer-legal {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-back-top {
+    align-self: flex-end;
+  }
+}
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+  .site-header .brand-name {
+    font-size: 10px;
+  }
+
+  .site-header .header-button {
+    padding: 6px 7px;
+  }
+
+  .header-navigation .main-nav {
+    gap: 14px;
+    font-size: 9px;
+  }
+
+  .games-grid,
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-image {
+    height: 190px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}

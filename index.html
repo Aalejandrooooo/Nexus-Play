@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Epic Games: catálogo de videojuegos">
+  <title>Epic Games</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-main">
+
+      <a class="brand header-brand" href="#inicio" aria-label="Epic Games - Inicio">
+        <span class="Epic Games-logo" aria-hidden="true">E</span>
+        <span class="brand-name">Epic Games</span>
+      </a>
+
+      <div class="header-divider"></div>
+
+      <span class="header-store-label">STORE</span>
+
+      <div class="header-spacer"></div>
+
+      <div class="header-language" aria-label="Idioma español">
+        <span aria-hidden="true">◎</span>
+        <span>ES</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-button" id="loginButton" type="button">Acceder</button>
+        <button class="header-button cart-header-button" id="cartButton" type="button">
+          Carrito <span id="cartCount">0</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="header-navigation">
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#descubrir">Descubrir</a>
+        <a href="#catalogo">Explorar</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#educationButton">Seguridad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          DESTACADO · NUEVO LANZAMIENTO
+        </span>
+
+        <h1>
+          La guerra<br>
+          <span>te espera.</span>
+        </h1>
+
+        <p>
+          <strong>WARHAMMER 40,000: DAWN OF WAR IV</strong><br>
+          Prepárate para una batalla épica. Lidera tus ejércitos,
+          conquista nuevos territorios y lucha por el destino
+          de la galaxia en una nueva era de estrategia.
+        </p>
+
+        <a href="#catalogo" class="primary-button">
+          Descubrir el juego
+        </a>
+
+        <span class="demo-tag">
+          CONTENIDO DE DEMOSTRACIÓN EDUCATIVA
+        </span>
+
+      </div>
+    </section>
+
+    <section class="featured-section" id="descubrir">
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">SELECCIÓN DE LA SEMANA</span>
+          <h2>Juegos destacados</h2>
+        </div>
+        <span class="demo-tag">CATÁLOGO DE DEMOSTRACIÓN</span>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- PRÓXIMOS LANZAMIENTOS Y TRÁILER -->
+    <section class="promotion-section" id="ofertas">
+
+      <div class="promotion-copy">
+        <span class="eyebrow">PRÓXIMAMENTE EN EPIC GAMES STORE</span>
+
+        <h2>El futuro del gaming empieza aquí.</h2>
+
+        <p>
+          Descubre algunos de los próximos lanzamientos que llegarán
+          a Epic Games Store. Nuevas aventuras, mundos por explorar
+          y experiencias que están por llegar.
+        </p>
+
+        <h3>OUTWARD 2</h3>
+
+        <p>
+          Prepárate para sobrevivir en un mundo peligroso.
+          Explora, lucha y toma decisiones en esta nueva aventura
+          de rol y supervivencia.
+        </p>
+
+        <span class="demo-tag">
+          ACCESO ANTICIPADO · 8 FEBRERO 2027
+        </span>
+
+        <a
+          href="https://store.epicgames.com/"
+          class="primary-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Descubrir próximos lanzamientos
+        </a>
+      </div>
+
+      <div class="promotion-trailer">
+        <iframe
+          src="https://www.youtube.com/embed/LhFCP6dPBYA"
+          title="Tráiler de Outward 2"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">TU BIBLIOTECA DE AVENTURAS</span>
+          <h2>Explorar videojuegos</h2>
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+
+      <div class="catalog-tools">
+        <form id="searchForm" class="search-form">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search"
+                 placeholder="Buscar videojuegos..." aria-label="Buscar videojuegos">
+        </form>
+
+        <select id="categoryFilter" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+          <option value="Acción">Acción</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Deportes">Deportes</option>
+          <option value="Supervivencia">Supervivencia</option>
+          <option value="Rol">Rol</option>
+          <option value="Estrategia">Estrategia</option>
+        </select>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+      <p class="empty-message hidden" id="emptyMessage">
+        No se han encontrado videojuegos.
+      </p>
+    </section>
+
+    <section class="education-strip" id="educationSection">
+      <div>
+        <span class="eyebrow">APRENDE A NAVEGAR CON SEGURIDAD</span>
+        <h2>La seguridad también forma parte del juego.</h2>
+      </div>
+      <button class="secondary-button" id="educationButton" type="button">
+        Sobre esta simulación
+      </button>
+    </section>
+  </main>
+
+  <!-- FOOTER EDUCATIVO -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#inicio">
+        <span class="brand-symbol">E</span>
+        <span>Epic Games</span>
+      </a>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/EpicGames/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a href="https://x.com/EpicGames" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
+        <a href="https://www.youtube.com/user/EpicGames" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h3>JUEGOS</h3>
+        <a href="#catalogo">Fortnite</a>
+        <a href="#catalogo">Fall Guys</a>
+        <a href="#catalogo">Rocket League</a>
+        <a href="#catalogo">Explorar catálogo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>MERCADOS</h3>
+        <a href="https://store.epicgames.com/" target="_blank" rel="noopener noreferrer">Epic Games Store</a>
+        <a href="https://www.fab.com/" target="_blank" rel="noopener noreferrer">Fab</a>
+        <a href="https://www.sketchfab.com/" target="_blank" rel="noopener noreferrer">Sketchfab</a>
+        <a href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>HERRAMIENTAS</h3>
+        <a href="https://www.unrealengine.com/" target="_blank" rel="noopener noreferrer">Unreal Engine</a>
+        <a href="https://dev.epicgames.com/documentation/" target="_blank" rel="noopener noreferrer">Documentación</a>
+        <a href="https://www.metahuman.com/" target="_blank" rel="noopener noreferrer">MetaHuman</a>
+        <a href="https://www.twinmotion.com/" target="_blank" rel="noopener noreferrer">Twinmotion</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>SERVICIOS ONLINE</h3>
+        <a href="https://onlineservices.epicgames.com/" target="_blank" rel="noopener noreferrer">Epic Online Services</a>
+        <a href="https://www.epicgames.com/site/" target="_blank" rel="noopener noreferrer">Servicios de Epic</a>
+        <a href="https://www.epicgames.com/help/" target="_blank" rel="noopener noreferrer">Centro de ayuda</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>RECURSOS</h3>
+        <a href="https://dev.epicgames.com/community/" target="_blank" rel="noopener noreferrer">Comunidad de desarrollo</a>
+        <a href="https://www.epicgames.com/site/en-US/epic-megagrants" target="_blank" rel="noopener noreferrer">MegaGrants</a>
+        <a href="https://www.epicgames.com/help/" target="_blank" rel="noopener noreferrer">Soporte</a>
+        <button class="footer-link" id="footerEducation" type="button">Información educativa</button>
+      </div>
+
+      <div class="footer-column">
+        <h3>PROYECTO</h3>
+        <a href="#educationSection">Acerca de Nexus Play</a>
+        <a href="#educationSection">Objetivo educativo</a>
+        <a href="#educationButton">Seguridad digital</a>
+        <a href="#catalogo">Catálogo de demostración</a>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="#educationSection">Aviso educativo</a>
+        <a href="#educationSection">Privacidad y seguridad</a>
+      </div>
+
+      <p>© 2026 Epic Games, Inc. Todos los derechos reservados. Epic Games es una marca registrada de Epic Games, Inc. Fortnite, el logo de Fortnite
+  y el logo de Epic Games son marcas comerciales de Epic Games, Inc.
+  Todos los demás nombres, marcas y logotipos son propiedad de sus respectivos dueños.
+  Otras marcas o nombres de productos son marcas comerciales de sus respectivos propietarios.
+      </p>
+
+      <a class="footer-back-top" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Registro e inicio de sesión conectados con PostgreSQL -->
+  <div class="modal hidden" id="authModal" role="dialog"
+       aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">CUENTA DE DEMOSTRACIÓN</span>
+
+      <h2 id="authTitle">Inicia sesión</h2>
+
+      <p id="authDescription">
+        Accede a tu cuenta para continuar con tu experiencia.
+      </p>
+
+      <form id="authForm">
+        <label id="userNameLabel" for="userName" class="hidden">
+          Nombre
+        </label>
+        <input id="userName" type="text" maxlength="100"
+               minlength="2" autocomplete="name"
+               placeholder="Tu nombre" class="hidden">
+
+        <label for="userEmail">Correo electrónico</label>
+        <input id="userEmail" type="email" maxlength="255"
+               autocomplete="email" required
+               placeholder="nombre@ejemplo.com">
+
+        <label for="userPassword">Contraseña</label>
+        <input id="userPassword" type="password" maxlength="72"
+               autocomplete="current-password" required
+               placeholder="Mínimo 12 caracteres">
+
+        <label class="consent-row" id="emailConsentRow">
+          <input type="checkbox" id="emailConsent">
+          <span>
+            Acepto recibir un correo explicativo de esta actividad educativa.
+          </span>
+        </label>
+
+        <button class="primary-button full-width" type="submit"
+                id="authSubmitButton">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <button class="footer-link" type="button" id="authModeButton">
+        ¿No tienes cuenta? Crear una cuenta
+      </button>
+
+      <p class="form-feedback" id="authFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Carrito ficticio -->
+  <div class="modal hidden" id="cartModal" role="dialog"
+       aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">PEDIDO</span>
+      <h2 id="cartTitle">Tu carrito</h2>
+      <div id="cartItems" class="cart-items">Tu carrito está vacío.</div>
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">0,00 €</strong>
+      </div>
+      <button class="primary-button full-width" id="checkoutButton" disabled>
+        Finalizar compra
+      </button>
+      <p class="form-feedback" id="checkoutFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Pago: datos ficticios, no editables ni enviados -->
+  <div class="modal hidden" id="paymentModal" role="dialog"
+       aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">PASARELA DE PAGO DE PRUEBA</span>
+      <h2 id="paymentTitle">Completa tu pago</h2>
+      <form id="demoPaymentForm" class="demo-payment-form">
+        <label for="demoCardName">Titular de la tarjeta</label>
+        <input id="demoCardName" type="text" value="USUARIO DE PRUEBA" readonly autocomplete="off">
+
+        <label for="demoCardNumber">Número de tarjeta de prueba</label>
+        <input id="demoCardNumber" type="text" value="4242 4242 4242 4242" readonly autocomplete="off">
+
+        <div class="payment-fields-row">
+          <div>
+            <label for="demoCardExpiry">Caducidad</label>
+            <input id="demoCardExpiry" type="text" value="12/30" readonly autocomplete="off">
+          </div>
+          <div>
+            <label for="demoCardCvv">CVV ficticio</label>
+            <input id="demoCardCvv" type="text" value="123" readonly autocomplete="off">
+          </div>
+        </div>
+
+        <button class="primary-button full-width" type="submit">
+          Simular pago
+        </button>
+      </form>
+      <p class="form-feedback" id="paymentFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Aviso posterior al pago: phishing educativo -->
+  <div class="modal hidden" id="phishingAlert" role="dialog"
+       aria-modal="true" aria-labelledby="phishingTitle">
+    <div class="phishing-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <div class="phishing-content">
+        <div class="phishing-text">
+          <span class="eyebrow">AVISO DE CIBERSEGURIDAD</span>
+          <h2 id="phishingTitle">¡Has sido víctima de <span>phishing!</span></h2>
+          <p>¡Te hemos pillado! Has interactuado con una tienda ficticia que reproduce señales habituales de una página fraudulenta.</p>
+          <p>En una situación real, una página falsa podría intentar robar información. En esta actividad no se ha capturado ningún dato bancario ni se ha realizado ningún cobro.</p>
+          <h3>¿Cómo podrías haberlo detectado?</h3>
+          <ul>
+            <li>Comprueba siempre el dominio de la página.</li>
+            <li>Desconfía de enlaces y ofertas sospechosas.</li>
+            <li>No introduzcas datos bancarios en webs no verificadas.</li>
+          </ul>
+          <p class="phishing-disclaimer"><strong>Importante:</strong> el pago era ficticio y los datos de tarjeta mostrados eran valores de prueba, de solo lectura.</p>
+          <button class="primary-button full-width" type="button" data-close>Entendido, quiero aprender</button>
+        </div>
+        <div class="phishing-image">
+          <img src="assets/hacker-educativo.png"
+               alt="Ilustración ficticia de un hacker encapuchado riéndose">
+          <span>¡JA, JA, JA!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Información educativa -->
+  <div class="modal hidden" id="educationModal" role="dialog"
+       aria-modal="true" aria-labelledby="educationTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">CONCIENCIACIÓN EN CIBERSEGURIDAD</span>
+      <h2 id="educationTitle">¿Cómo reconocer una página engañosa?</h2>
+      <p>
+        Esta web es una simulación educativa. Su finalidad es enseñar
+        a identificar señales de riesgo al navegar por tiendas digitales.
+      </p>
+      <ul class="education-list">
+        <li>Comprueba cuidadosamente el dominio de la página.</li>
+        <li>No introduzcas contraseñas en enlaces inesperados.</li>
+        <li>Desconfía de promociones demasiado buenas para ser verdad.</li>
+        <li>Utiliza autenticación en dos pasos.</li>
+        <li>Verifica que estás en la web oficial antes de comprar.</li>
+      </ul>
+      <button class="primary-button full-width" data-close>Entendido</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
